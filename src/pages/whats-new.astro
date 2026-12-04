@@ -23,9 +23,14 @@ const features32 = [
       'Templates over a metamodel, generators listed in the left bar, and a Template Editor with live preview. The generated JavaScript runs in the browser, and Check compares a run with the Jjodel simulator. Available in Advanced mode.',
   },
   {
-    title: 'Side by side',
+    title: 'Editor groups',
     description:
-      'Open a second tab on the same model, or a model beside another, each pane with its own viewpoint. The two panes share one palette, the active pane\'s, and the inactive pane runs no command.',
+      'Split Right opens a second editor group beside the first, each with its own tab strip. A model or a metamodel can be open in two tabs at once, each with its own viewpoint, notation and colors, and the editor bar switches a tab between Diagram and Text. The project dashboard opens full screen over the groups, and the groups are kept per user and project. Two panes share one palette, the active pane\'s, and the inactive pane runs no command.',
+  },
+  {
+    title: 'Abstract syntax styles',
+    description:
+      'The metamodel canvas has one abstract syntax notation with three node styles and their color sets, and a palette of your own becomes a color set derived from one seed color. View › Show members shows or hides the members of the classes in a tab. Hide relation takes a reference off the diagram, and Hide inheritance does the same for a generalization.',
   },
   {
     title: 'View panel',
@@ -40,7 +45,7 @@ const features32 = [
   {
     title: 'Smaller changes',
     description:
-      'In JjEL, is follows the class hierarchy, == compares model objects by identity, and and/or short-circuit. Dropping a .jjodel file on the dashboard imports it. Tips and announcements appear in the Help menu and beside the Jjodie button. Large models open without an automatic layout above 500 nodes.',
+      'In JjEL, is follows the class hierarchy, == compares model objects by identity, and and/or short-circuit. Dropping a .jjodel file on the dashboard imports it. Tips and announcements appear in the Help menu and beside the Jjodie button. Large models open without an automatic layout above 500 nodes. JjScript links objects across models and sets list values on attributes. Validate checks a model against its own metamodel, and arrows keep the geometry you gave them.',
   },
 ];
 
@@ -147,31 +152,27 @@ const features30 = [
 ---
 
 <BaseLayout
-  title="What's new in Jjodel 3.1 | Jjodel"
-  description="New in Jjodel 3.1: simulation, derived viewpoints, containers and validation."
+  title="What's new in Jjodel 3.2 | Jjodel"
+  description="New in Jjodel 3.2: models as text, code generation, editor groups and transformations over several models."
 >
   <div class="container">
     <section class="page-header">
-      <h1>What's new in Jjodel 3.1</h1>
+      <h1>What's new in Jjodel 3.2</h1>
       <p class="page-header__subtitle">
-        Jjodel 3.1 makes models executable: you configure a semantics once and
-        run any model that conforms to the metamodel. It also derives viewpoints
-        from metamodels and adds containers and validation rules. Released on
-        27 October 2026.
+        Jjodel 3.2 opens a model as text beside its diagram, with a syntax
+        derived from the metamodel, and generates code from templates over a
+        metamodel. Editors sit side by side in groups, and a transformation
+        reads several models. Released on 4 December 2026.
       </p>
       <div class="page-header__cta">
         <a href="https://app.jjodel.io" class="btn btn-primary" rel="noopener">
-          Open Jjodel 3.1 →
+          Open Jjodel 3.2 →
         </a>
       </div>
     </section>
 
     <section class="section">
-      <h2>Coming in Jjodel 3.2</h2>
-      <p class="status-text">
-        Jjodel 3.2 is in beta from 18 November 2026. The current release is
-        still 3.1; the items below reach app.jjodel.io with 3.2.
-      </p>
+      <h2>Jjodel 3.2</h2>
       <div class="features-grid">
         {
           features32.map((f) => (
@@ -186,6 +187,11 @@ const features30 = [
 
     <section class="section">
       <h2>Jjodel 3.1</h2>
+      <p class="status-text">
+        Released on 27 October 2026. Models run: you configure a semantics once
+        and run any model that conforms to the metamodel. It also derives
+        viewpoints from metamodels and adds containers and validation rules.
+      </p>
       <div class="features-grid">
         {
           features31.map((f) => (
@@ -219,8 +225,9 @@ const features30 = [
     <section class="section">
       <h2>Status</h2>
       <p class="status-text">
-        Jjodel 3.1 is the current version, and it runs at app.jjodel.io.
-        Projects created with earlier versions open in 3.1.
+        Jjodel 3.2 is the current version, and it runs at app.jjodel.io.
+        Projects created with earlier versions open in 3.2; a project saved by
+        3.2 cannot be opened by an earlier version.
       </p>
       <p class="status-text">
         Bug reports and feedback are welcome on{' '}
