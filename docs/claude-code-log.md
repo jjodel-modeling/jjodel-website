@@ -1,5 +1,11 @@
 # Claude Code log
 
+## 2026-12-05: docs: add PISAI project to activity and partners
+**Prompt**: add the EU project PISAI (Erasmus+, grant 101333738, TU Wien coordinator, Dec 2026 to Nov 2029) to jjodel.io
+**File toccati**: src/content/activity/pisai.md, src/components/Partners.astro, docs/claude-code-log.md
+**Esito**: ✅ completato (build verde; voce visibile in home e in /activity/)
+**Nome del documento prompt**: 2026-12-05 19:45
+
 ## 2026-11-02: docs: Jjodie panel, Refactorings e Templates nella lista della 3.1
 
 **Prompt**: elencare esattamente cosa c'e' di nuovo in 3.1
