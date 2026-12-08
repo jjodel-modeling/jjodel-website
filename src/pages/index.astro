@@ -8,6 +8,7 @@ import WhatYouCanDo from '../components/WhatYouCanDo.astro';
 import ActivityFeed from '../components/ActivityFeed.astro';
 import Partners from '../components/Partners.astro';
 import TryJjodelButton from '../components/TryJjodelButton.astro';
+import ImageZoom from '../components/ImageZoom.astro';
 ---
 
 <BaseLayout
@@ -48,6 +49,7 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
             width="1100"
             height="990"
             loading="lazy"
+            data-zoom
           />
         </div>
       </div>
@@ -93,6 +95,7 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
       </div>
     </div>
   </section>
+  <ImageZoom />
 </BaseLayout>
 
 <style>
