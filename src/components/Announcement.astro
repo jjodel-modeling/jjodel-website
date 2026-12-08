@@ -1,6 +1,9 @@
 ---
+import { CURRENT_RELEASE } from '../lib/release';
+
+const announceUntil = CURRENT_RELEASE.announceUntilIso;
 const announcement = {
-  enabled: true,
+  enabled: new Date() <= new Date(`${announceUntil}T23:59:59Z`),
   badge: 'Out now',
   title: 'Jjodel 3.2',
   headline:
@@ -8,7 +11,7 @@ const announcement = {
   message:
     'Jjodel 3.2 is live at app.jjodel.io. It runs in the browser, with nothing to install.',
   primaryAction: { label: 'Open Jjodel 3.2 →', url: 'https://app.jjodel.io' },
-  secondaryAction: { label: "Learn what's new", url: '/whats-new/' },
+  secondaryAction: { label: "Learn what's new", url: CURRENT_RELEASE.whatsNewUrl },
   dismissKey: 'announcement-v32',
 };
 ---
@@ -66,11 +69,16 @@ const announcement = {
 
 {
   announcement.enabled && (
-    <script define:vars={{ dismissKey: announcement.dismissKey }}>
+    <script define:vars={{ dismissKey: announcement.dismissKey, announceUntil }}>
       document.addEventListener('DOMContentLoaded', () => {
         const backdrop = document.getElementById('ann-backdrop');
         const closeBtn = document.getElementById('ann-close');
         if (!backdrop || !closeBtn) return;
+
+        if (new Date() > new Date(`${announceUntil}T23:59:59Z`)) {
+          backdrop.remove();
+          return;
+        }
 
         if (sessionStorage.getItem(dismissKey)) {
           backdrop.remove();

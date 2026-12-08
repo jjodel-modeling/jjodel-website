@@ -42,8 +42,8 @@ validate all`;
           <p>
             Define classes, attributes, references, and enumerations in a
             visual editor. Every change takes effect immediately: models,
-            editors, and viewpoints stay in sync, with no code generation and
-            no redeploy.
+            editors, and viewpoints stay in sync, with nothing to regenerate
+            and nothing to redeploy.
           </p>
           <a
             href="https://docs.jjodel.io/user-guide/metamodel-editor/"
@@ -372,6 +372,73 @@ validate all`;
         </div>
       </div>
 
+      <!-- Edit models as text -->
+      <div class="wycd-row">
+        <div class="wycd-text">
+          <span
+            class="wycd-icon"
+            style="background:#ede9fe;color:#6d28d9"
+            aria-hidden="true"><i class="bi-file-earmark-code"></i></span>
+          <h3 class="wycd-title">Edit models as text</h3>
+          <p>
+            Every model also opens as text, in a syntax derived from its
+            metamodel. The Text tab sits beside the diagram and selection
+            follows between the two. Edit the text and the model follows.
+            Completion, outline, rename and quick fixes come from the same
+            grammar.
+          </p>
+          <a
+            href="https://docs.jjodel.io/user-guide/textual-syntax/"
+            class="wycd-link"
+            rel="noopener">Learn more →</a
+          >
+        </div>
+        <div class="wycd-visual">
+          <figure class="wycd-shot">
+            <img
+              src="/screenshots/models-as-text.png"
+              alt="The Turnstile model in Jjodel 3.2: the statechart and the same model as text, side by side."
+              width="1200"
+              height="629"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <!-- Run models -->
+      <div class="wycd-row">
+        <div class="wycd-text">
+          <span
+            class="wycd-icon"
+            style="background:#dcfce7;color:#15803d"
+            aria-hidden="true"><i class="bi-play-circle"></i></span>
+          <h3 class="wycd-title">Run models</h3>
+          <p>
+            Configure the semantics of a metamodel once, from a profile such as
+            DFA, Petri net or statechart, or from roles you compose. Then run
+            any conforming model step by step, with watches, breakpoints, step
+            back and coverage shown on the canvas.
+          </p>
+          <a
+            href="https://docs.jjodel.io/user-guide/simulation/"
+            class="wycd-link"
+            rel="noopener">Learn more →</a
+          >
+        </div>
+        <div class="wycd-visual">
+          <figure class="wycd-shot">
+            <img
+              src="/screenshots/run-models.png"
+              alt="A Turnstile run in the Jjodel 3.2 simulator: visit counts on the states, the watch panel, and an I/O board with two buttons, a coin counter and an LED."
+              width="1100"
+              height="990"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </div>
+
       <!-- 3. Query with JjEL -->
       <div class="wycd-row">
         <div class="wycd-text">
@@ -415,6 +482,8 @@ validate all`;
             Two-pass execution resolves cross-references regardless of rule
             order, and every run records full traceability from source to
             target elements.
+            A single run can read several source models of the same
+            metamodel.
           </p>
           <a
             href="https://docs.jjodel.io/languages/jjtl/"
@@ -428,6 +497,38 @@ validate all`;
               <span class="wycd-code__pill" style="color:#ba7517">JjTL</span>
             </figcaption>
             <pre class="wycd-code__body"><code>{JJTL_SNIPPET}</code></pre>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Generate code -->
+      <div class="wycd-row">
+        <div class="wycd-text">
+          <span
+            class="wycd-icon"
+            style="background:#fee2e2;color:#b91c1c"
+            aria-hidden="true"><i class="bi-code-slash"></i></span>
+          <h3 class="wycd-title">Generate code</h3>
+          <p>
+            Write templates over a metamodel and watch the output in a live
+            preview. The generated JavaScript runs in the browser, and Check
+            compares a run with the Jjodel simulator.
+          </p>
+          <a
+            href="https://docs.jjodel.io/user-guide/code-generation/"
+            class="wycd-link"
+            rel="noopener">Learn more →</a
+          >
+        </div>
+        <div class="wycd-visual">
+          <figure class="wycd-shot">
+            <img
+              src="/screenshots/generate-code.png"
+              alt="The Jjodel 3.2 Template Editor: a template, the generated main.js, and Check reporting that the program agrees with the simulator on 7 steps."
+              width="1200"
+              height="697"
+              loading="lazy"
+            />
           </figure>
         </div>
       </div>
@@ -693,6 +794,21 @@ validate all`;
   }
 
   .wycd-panel svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .wycd-shot {
+    margin: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-bg);
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .wycd-shot img {
     display: block;
     width: 100%;
     height: auto;

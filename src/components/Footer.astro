@@ -1,4 +1,5 @@
 ---
+import { CURRENT_RELEASE } from '../lib/release';
 ---
 
 <footer class="footer">
@@ -10,6 +11,11 @@
       <p class="small muted">
         Made by the SWEN group<br />
         Università degli Studi dell'Aquila
+      </p>
+      <p class="small muted footer-version">
+        Current version: Jjodel {CURRENT_RELEASE.version}, released
+        {CURRENT_RELEASE.dateLabel} ·
+        <a href={CURRENT_RELEASE.whatsNewUrl}>What's new</a>
       </p>
     </div>
 
@@ -63,6 +69,14 @@
   .footer-brand-link {
     display: inline-block;
     margin-bottom: 0.75rem;
+  }
+
+  .footer-version {
+    margin-top: 0.75rem;
+  }
+
+  .footer-version a {
+    color: var(--color-text-secondary);
   }
 
   .footer-logo {

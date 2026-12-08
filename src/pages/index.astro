@@ -12,7 +12,7 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
 
 <BaseLayout
   title="Jjodel | Open-source metamodeling platform"
-  description="Jjodel is a cloud-based metamodeling workbench for research and education. Define your DSL, create models, apply transformations, and collaborate in real time."
+  description="Jjodel is a cloud-based metamodeling workbench for research and education. Define a DSL, create models, simulate and transform them, and share them with others in real time."
 >
   <ReleaseBanner />
   <Announcement />
@@ -31,9 +31,11 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
           <h3 class="educators__title">For educators</h3>
           <p class="educators__text">
             Students open a browser and start modeling. No Eclipse, no EMF, no
-            lab setup. Jjodel runs on any device with a browser. Used in MDE
-            courses at Università dell'Aquila, Mälardalen University, and
-            academic tutorials at MODELS and MLE.
+            lab setup. Jjodel runs on any device with a browser. It is the
+            course tool for MDE at Università dell'Aquila and Mälardalen
+            University since 2025/26, it is used in teaching at McMaster
+            University and An-Najah National University, and it was the
+            hands-on tool of academic tutorials at MODELS and MLE.
           </p>
           <a href="/teaching/" class="educators__link">
             Teaching with Jjodel →
@@ -41,8 +43,11 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
         </div>
         <div class="educators__illustration">
           <img
-            src="/teaching-illustration.png"
-            alt="Illustration of modeling and teaching"
+            src="/screenshots/run-models.png"
+            alt="A Turnstile run in the Jjodel 3.2 simulator: visit counts on the states, the watch panel, and an I/O board with two buttons, a coin counter and an LED."
+            width="1100"
+            height="990"
+            loading="lazy"
           />
         </div>
       </div>
@@ -69,9 +74,11 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
 
   <section class="section-lg bottom-cta">
     <div class="container-wide text-center">
-      <h2 class="cta-title">Ready to try?</h2>
+      <h2 class="cta-title">Try Jjodel in your browser</h2>
       <p class="muted cta-sub">
-        Free, open-source, MIT-licensed. No account required to explore.
+        Free, open-source, MIT-licensed. Use it at app.jjodel.io with a free
+        account, or
+        <a href="https://docs.jjodel.io/installation/install-jjodel/" rel="noopener">install it on your own machine</a>.
       </p>
       <div class="btn-group mt-lg" style="justify-content:center">
         <TryJjodelButton label="Open Jjodel" variant="primary" size="lg" />
@@ -82,6 +89,7 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
         >
           View on GitHub
         </a>
+        <a href="/research/#cite" class="btn btn-secondary">Cite Jjodel</a>
       </div>
     </div>
   </section>
@@ -121,13 +129,15 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
 
   .educators__illustration {
     flex-shrink: 0;
-    width: 210px;
+    width: 320px;
   }
 
   .educators__illustration img {
     width: 100%;
     height: auto;
     display: block;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
   }
 
   @media (max-width: 768px) {
@@ -136,7 +146,7 @@ import TryJjodelButton from '../components/TryJjodelButton.astro';
     }
 
     .educators__illustration {
-      width: 150px;
+      width: 100%;
     }
   }
 

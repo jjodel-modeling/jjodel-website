@@ -30,6 +30,16 @@ const talkTypeLabel: Record<string, string> = {
   talk: 'Talk',
   keynote: 'Keynote',
 };
+const CITE_BIBTEX = `@article{Bucchiarone2025Jjodel,
+  author  = {Bucchiarone, Antonio and Di Rocco, Juri and Di Vincenzo, Damiano and Pierantonio, Alfonso},
+  title   = {Modeling in Jjodel: towards bridging complexity and usability in model-driven engineering},
+  journal = {Software and Systems Modeling},
+  volume  = {25},
+  number  = {5},
+  pages   = {1821--1845},
+  year    = {2025},
+  doi     = {10.1007/s10270-025-01324-y}
+}`;
 ---
 
 <BaseLayout
@@ -94,6 +104,10 @@ const talkTypeLabel: Record<string, string> = {
         }
       </ul>
 
+      <h2 class="mt-xl" id="cite">Cite Jjodel</h2>
+      <p class="cite-intro">If you use Jjodel in your research, please cite:</p>
+      <pre class="cite-bibtex"><code>{CITE_BIBTEX}</code></pre>
+
       <h2 class="mt-xl">Talks and keynotes</h2>
       <ul class="talk-list">
         {
@@ -147,6 +161,23 @@ const talkTypeLabel: Record<string, string> = {
     font-size: 14px;
     line-height: 1.6;
     color: var(--color-text-secondary);
+  }
+
+  .cite-intro {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+    margin: 0.75rem 0;
+  }
+
+  .cite-bibtex {
+    margin: 0;
+    padding: 16px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow-x: auto;
   }
 
   .pub-list {

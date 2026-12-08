@@ -1,3 +1,16 @@
+/**
+ * The release the site describes. Update these fields at every release:
+ * the banner, the announcement and the footer read them.
+ */
+export const CURRENT_RELEASE = {
+  version: '3.2',
+  dateIso: '2026-12-04',
+  dateLabel: '4 December 2026',
+  whatsNewUrl: '/whats-new/#jjodel-3-2',
+  /** Last day (UTC) the release banner and announcement are shown: six weeks after the release. */
+  announceUntilIso: '2027-01-15',
+};
+
 /** Release date of Jjodel 3.0, as a calendar day in UTC. */
 export const RELEASE_DATE_ISO = '2026-09-15';
 

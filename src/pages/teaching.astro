@@ -1,13 +1,24 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const courses = [
+type Course = {
+  university: string;
+  country: string;
+  course?: string;
+  level?: string;
+  logo?: string;
+  years?: string;
+  contacts: string[];
+};
+
+const courses: Course[] = [
   {
     university: "Università dell'Aquila",
     course: 'Model-Driven Engineering',
     level: 'Master',
     country: 'Italy',
     logo: '/logos/univaq.png',
+    years: 'Trial use in 2024/25; used throughout the course since 2025/26.',
     contacts: ['Alfonso Pierantonio', 'Juri Di Rocco'],
   },
   {
@@ -16,14 +27,17 @@ const courses = [
     level: 'Master',
     country: 'Sweden',
     logo: '/logos/mdu.svg',
+    years: 'Trial use in 2024/25; used throughout the course since 2025/26.',
     contacts: ['Antonio Cicchetti', 'Malvina Latifaj'],
   },
   {
-    university: "Université Côte d'Azur",
-    course: 'Software Engineering',
-    level: 'Master',
-    country: 'France',
-    logo: '/logos/unicotedazur.png',
+    university: 'McMaster University',
+    country: 'Canada',
+    contacts: [] as string[],
+  },
+  {
+    university: 'An-Najah National University',
+    country: 'Palestine',
     contacts: [] as string[],
   },
   {
@@ -80,31 +94,53 @@ const tutorials = [
       </div>
       <div class="why-section__illustration">
         <img
-          src="/teaching-illustration.png"
-          alt="Illustration of modeling and teaching"
+          src="/screenshots/run-models.png"
+          alt="A Turnstile run in the Jjodel 3.2 simulator: visit counts on the states, the watch panel, and an I/O board with two buttons, a coin counter and an LED."
+          width="1100"
+          height="990"
         />
       </div>
     </section>
 
     <section class="section">
+      <h2>Ready for a lab session</h2>
+      <p class="teaching-text">
+        The Templates page holds starter projects and worked examples. Students
+        clone one into their own workspace and start from there.
+      </p>
+      <p class="teaching-text">
+        For a course on automata or behavioral models, the Simulation panel has
+        profiles for DFA, NFA, Moore and Mealy machines, state machines, Petri
+        nets, flowcharts and activities. Students run their own models step by
+        step and see which states and transitions a run covered.
+      </p>
+      <p class="teaching-text">
+        Every panel has a Basic and an Advanced mode. A first lab can start with
+        the essentials and switch on the rest later.
+      </p>
+    </section>
+
+    <section class="section">
       <h2>Where Jjodel is used</h2>
-      {/* TODO: aggiungere file PNG/SVG dei loghi in public/logos/ (univaq.png, mdu.svg, unicotedazur.png, tuwien.png) */}
       <div class="courses-grid">
         {
           courses.map((c) => (
             <div class="card course-card">
               <div class="course-card__header">
-                <img
-                  src={c.logo}
-                  alt={c.university}
-                  class="course-card__logo"
-                />
+                {c.logo && (
+                  <img
+                    src={c.logo}
+                    alt={c.university}
+                    class="course-card__logo"
+                  />
+                )}
                 <p class="course-card__uni">{c.university}</p>
               </div>
-              <p class="course-card__course">{c.course}</p>
+              {c.course && <p class="course-card__course">{c.course}</p>}
               <p class="course-card__meta">
-                {c.level} · {c.country}
+                {[c.level, c.country].filter(Boolean).join(' · ')}
               </p>
+              {c.years && <p class="course-card__years">{c.years}</p>}
               {c.contacts.length > 0 && (
                 <p class="course-card__contacts">
                   Contact: {c.contacts.join(', ')}
@@ -203,7 +239,7 @@ const tutorials = [
 
   .why-section__illustration {
     flex-shrink: 0;
-    width: 240px;
+    width: 360px;
     margin-top: 2.5rem;
   }
 
@@ -211,6 +247,8 @@ const tutorials = [
     width: 100%;
     height: auto;
     display: block;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
   }
 
   .courses-grid {
@@ -249,6 +287,12 @@ const tutorials = [
   .course-card__meta {
     font-size: 0.765rem;
     color: var(--color-text-tertiary);
+    margin: 0 0 4px;
+  }
+
+  .course-card__years {
+    font-size: 0.765rem;
+    color: var(--color-text-secondary);
     margin: 0 0 4px;
   }
 

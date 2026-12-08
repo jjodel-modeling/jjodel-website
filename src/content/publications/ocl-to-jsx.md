@@ -1,7 +1,7 @@
 ---
 title: "From OCL to JSX: declarative constraint modeling in modern SaaS tools"
 authors: "Bucchiarone, A., Di Rocco, J., Di Vincenzo, D., Pierantonio, A."
-venue: "Intl Workshop on OCL (accepted)"
+venue: "Intl Workshop on OCL, preprint"
 year: 2025
 date: 2025-06-01
 fulltext: "https://arxiv.org/abs/2509.17629"

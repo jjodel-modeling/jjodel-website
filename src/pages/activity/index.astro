@@ -31,6 +31,11 @@ const feed: FeedItem[] = [
   })),
 ].sort((a, b) => b.date.getTime() - a.date.getTime());
 
+const monthYear = (d: Date) =>
+  d.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+
+const isExternal = (url: string) => !url.startsWith('https://jjodel.io/');
+
 const typeLabel: Record<FeedItem['type'], string> = {
   paper: 'Paper',
   talk: 'Talk',
@@ -55,11 +60,16 @@ const typeLabel: Record<FeedItem['type'], string> = {
         {
           feed.map((item) => (
             <li class="feed-row">
-              <span class="feed-type tertiary">{typeLabel[item.type]}</span>
+              <span class="feed-type tertiary">
+                {typeLabel[item.type]}
+                <time class="feed-date" datetime={item.date.toISOString().slice(0, 10)}>
+                  {monthYear(item.date)}
+                </time>
+              </span>
               <span class="feed-title">
                 {item.url ? (
                   <a href={item.url} rel="noopener">
-                    {item.title} ↗
+                    {item.title}{isExternal(item.url) && ' ↗'}
                   </a>
                 ) : (
                   item.title
@@ -92,7 +102,7 @@ const typeLabel: Record<FeedItem['type'], string> = {
 
   .feed-row {
     display: grid;
-    grid-template-columns: 56px 1fr auto;
+    grid-template-columns: 72px 1fr auto;
     gap: 1.25rem;
     align-items: baseline;
     padding: 14px 0;
@@ -108,6 +118,15 @@ const typeLabel: Record<FeedItem['type'], string> = {
     text-transform: uppercase;
     letter-spacing: 1.2px;
     font-weight: 500;
+  }
+
+  .feed-date {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 400;
   }
 
   .feed-title {

@@ -11,9 +11,10 @@ import TryJjodelButton from './TryJjodelButton.astro';
       See results instantly.
     </h1>
     <p class="hero__subtitle">
-      Cloud-based metamodeling workbench for research and education. Define
-      your DSL, create models, apply transformations, and collaborate in real
-      time. No installation. No code generation.
+      Cloud-based metamodeling workbench for research and education. Define a
+      DSL, create models, simulate and transform them, and share them with
+      others in real time. Nothing to install. A metamodel change reaches
+      models and editors without a regenerate-and-redeploy cycle.
     </p>
     <div class="hero__actions">
       <TryJjodelButton label="Try Jjodel" variant="primary" size="lg" />
@@ -35,8 +36,8 @@ import TryJjodelButton from './TryJjodelButton.astro';
     <div class="hero__browser-content">
       <button class="hero__zoom" type="button" aria-label="Expand screenshot">
         <img
-          src="/jjodel-screenshot.png"
-          alt="Jjodel Megamodel view showing metamodels, models, transformations, and their relationships"
+          src="/screenshots/hero-diagram-and-text.png"
+          alt="The Turnstile model in Jjodel 3.2: the statechart on the left and the same model as text on the right, with the locked state selected in both."
         />
       </button>
     </div>
@@ -47,25 +48,9 @@ import TryJjodelButton from './TryJjodelButton.astro';
   <button class="lightbox__close" type="button" aria-label="Close">×</button>
   <div class="lightbox__wrap">
     <img
-      src="/jjodel-screenshot.png"
-      alt="Jjodel Megamodel view showing metamodels, models, transformations, and their relationships"
+      src="/screenshots/hero-diagram-and-text.png"
+      alt="The Turnstile model in Jjodel 3.2: the statechart on the left and the same model as text on the right, with the locked state selected in both."
     />
-    <button type="button" class="hotspot hotspot--metamodel">
-      <span class="hotspot__label">Metamodel</span>
-      <span class="hotspot__tip">Define your domain structure with classes, attributes, and references. The metamodel is the foundation: everything else derives from it.</span>
-    </button>
-    <button type="button" class="hotspot hotspot--sources">
-      <span class="hotspot__label">Source Models</span>
-      <span class="hotspot__tip">Create model instances that conform to your metamodel. Edit them visually and see validation in real time.</span>
-    </button>
-    <button type="button" class="hotspot hotspot--transformations">
-      <span class="hotspot__label">Transformations</span>
-      <span class="hotspot__tip">Write model transformations in JjTL. Define rules and mappings to transform source models into target models automatically.</span>
-    </button>
-    <button type="button" class="hotspot hotspot--generated">
-      <span class="hotspot__label">Generated Models</span>
-      <span class="hotspot__tip">Models produced by executing transformations. Fully traceable back to their source models and transformation rules.</span>
-    </button>
   </div>
 </div>
 

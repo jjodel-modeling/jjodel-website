@@ -1,24 +1,33 @@
 ---
-const dismissKey = 'release-banner-v3';
+import { CURRENT_RELEASE } from '../lib/release';
+
+const dismissKey = `release-banner-v${CURRENT_RELEASE.version}`;
+const announceUntil = CURRENT_RELEASE.announceUntilIso;
+const expired = new Date() > new Date(`${announceUntil}T23:59:59Z`);
 ---
 
-<div class="release-banner" id="release-banner" role="status">
+{!expired && (
+<div class="release-banner" id="release-banner" role="status" data-until={announceUntil}>
   <div class="release-banner__inner">
     <p class="release-banner__text">
-      <strong>Jjodel 3.2</strong> is out.
-      <a href="https://app.jjodel.io" rel="noopener">Try it &rarr;</a>
+      <strong>Jjodel {CURRENT_RELEASE.version}</strong> is out ({CURRENT_RELEASE.dateLabel}).
+      <a href={CURRENT_RELEASE.whatsNewUrl}>See what changed &rarr;</a>
     </p>
     <button class="release-banner__close" id="release-banner-close" type="button" aria-label="Dismiss">
       <i class="bi bi-x-lg" aria-hidden="true"></i>
     </button>
   </div>
 </div>
+)}
 
 <script define:vars={{ dismissKey }}>
   document.addEventListener('DOMContentLoaded', () => {
     const banner = document.getElementById('release-banner');
     const close = document.getElementById('release-banner-close');
     if (!banner || !close) return;
+    // Hides the banner once its period ends, even before the next build.
+    const until = banner.dataset.until;
+    if (until && new Date() > new Date(`${until}T23:59:59Z`)) { banner.remove(); return; }
     let dismissed = false;
     try { dismissed = !!sessionStorage.getItem(dismissKey); } catch {}
     if (dismissed) { banner.remove(); return; }
