@@ -1,5 +1,11 @@
 # Claude Code log
 
+## 2026-12-08: feat: let readers enlarge the home page screenshots
+**Prompt**: make every image on the home page enlargeable
+**File toccati**: src/components/ImageZoom.astro (new), src/components/WhatYouCanDo.astro, src/pages/index.astro, docs/claude-code-log.md
+**Esito**: ✅ completed on branch site-alive-3-2 (build green; 4 images with data-zoom; hero keeps its own lightbox; logos excluded; not pushed)
+**Nome del documento prompt**: 2026-12-08 (chat request, no prompt file)
+
 ## 2026-12-08: feat: refresh the site for Jjodel 3.2
 **Prompt**: make the site read as active and current: truth fixes, dated activity with releases, 3.2 screenshots, new capability rows, teaching and citation updates, Atom feed and sitemap
 **File toccati**: see docs/prompts/claude_2026-12-08_1310_prompt_site_alive_3_2.md
