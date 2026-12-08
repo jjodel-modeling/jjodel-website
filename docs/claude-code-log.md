@@ -1,5 +1,11 @@
 # Claude Code log
 
+## 2026-12-08: feat: refresh the site for Jjodel 3.2
+**Prompt**: make the site read as active and current: truth fixes, dated activity with releases, 3.2 screenshots, new capability rows, teaching and citation updates, Atom feed and sitemap
+**File toccati**: see docs/prompts/claude_2026-12-08_1310_prompt_site_alive_3_2.md
+**Esito**: ✅ completed on branch site-alive-3-2 (build green; no em dashes in dist; not pushed)
+**Nome del documento prompt**: 2026-12-08 13:10
+
 ## 2026-12-05: docs: add PISAI project to activity and partners
 **Prompt**: add the EU project PISAI (Erasmus+, grant 101333738, TU Wien coordinator, Dec 2026 to Nov 2029) to jjodel.io
 **File toccati**: src/content/activity/pisai.md, src/components/Partners.astro, docs/claude-code-log.md
